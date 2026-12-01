@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viikko 6 – Cloudflare Web Analytics</title>
+<style>
+body{margin:0;background:#f3f4f6;color:#222;font:1rem/1.7 system-ui,sans-serif}
+main{max-width:720px;margin:32px auto;padding:24px;box-sizing:border-box}
+article{background:white;border-radius:12px;padding:24px;box-shadow:0 1px 3px #0002}
+h1{line-height:1.2;font-size:clamp(1.6rem,4vw,2.1rem)}h2{font-size:1.2rem}a{color:#2563eb}small{color:#555}
+</style>
+</head>
+<body><main>
+<a href="../">← Takaisin Hintavisaan</a>
+<article>
+<small>Pilvipalvelut · Tehtävä 6</small>
+<h1>Cloudflare Web Analytics</h1>
+<h2>Analytiikan hyödyntäminen</h2>
+<p>Cloudflare Web Analytics auttaa selvittämään, miten Hintavisa toimii käytössä. Analytiikasta voidaan tarkastella sivulatausten määrää, kävijöiden käyttämiä selaimia ja laitteita sekä sitä, mistä kävijät saapuvat sivustolle. Latausnopeuden ja muiden suorituskykymittareiden avulla voidaan tunnistaa teknisiä ongelmia esimerkiksi mobiililaitteilla. Tulosten perusteella sovelluksen käyttöliittymää ja suorituskykyä voidaan kehittää. Jos sivusto hidastuu päivityksen jälkeen, analytiikka auttaa huomaamaan muutoksen. Käyttäjä voi hyväksyä tai hylätä analytiikan, eikä pelin käyttäminen edellytä suostumusta. Seurannassa ei ole tarpeen kerätä pelaajien sähköpostiosoitteita tai pelikohtaisia henkilötietoja.</p>
+<h2>CORS-ongelman välttäminen</h2>
+<p>CORS on selaimen turvallisuusmekanismi, joka rajoittaa eri alkuperien välisiä verkkopyyntöjä. Ongelmia voidaan välttää käyttämällä Cloudflaren virallista JavaScript-beaconia sen sijaan, että analytiikan rajapintaan lähetettäisiin omia pyyntöjä. Jos sovellus käyttää omaa rajapintaa toisesta alkuperästä, palvelimen tulee sallia tarvittava alkuperä Access-Control-Allow-Origin-otsakkeella sekä tarvittaessa vastata OPTIONS-esipyyntöihin. Vaihtoehtoisesti oma palvelin voi välittää pyynnöt samasta alkuperästä. Vite-kehityspalvelimen proxy auttaa paikallisessa kehityksessä, mutta tuotantoympäristössä tarvitaan erillinen palvelinratkaisu. GitHub Pages tarjoaa staattisen sivuston eikä itsessään toimi välityspalvelimena. CORS-suojauksia ei tule poistaa selaimesta ongelman ratkaisemiseksi.</p>
+<small>Lähde: <a href="https://developers.cloudflare.com/web-analytics/faq/">Cloudflare Web Analytics – FAQ</a></small>
+</article></main></body></html>
