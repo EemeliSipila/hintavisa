@@ -4,20 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Hintavisa · Pilvipalvelut tehtävä 6</title>
-    <script>
-      // Paste the public site token from Cloudflare Web Analytics here.
-      const cloudflareToken = '';
-      if (cloudflareToken && localStorage.getItem('consent') === 'true') {
-        const beacon = document.createElement('script');
-        beacon.defer = true;
-        beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
-        beacon.setAttribute('data-cf-beacon', JSON.stringify({ token: cloudflareToken }));
-        document.head.appendChild(beacon);
-      }
-    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Cloudflare Web Analytics: load only after explicit consent.
+      if (localStorage.getItem('consent') === 'true') {
+        const beacon = document.createElement('script');
+        beacon.type = 'module';
+        beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        beacon.setAttribute('data-cf-beacon', '{"token":"ea0cbbd2415c466586b32037a7b6356d"}');
+        document.body.appendChild(beacon);
+      }
+    </script>
   </body>
 </html>
