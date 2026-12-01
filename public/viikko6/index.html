@@ -21,4 +21,13 @@ h1{line-height:1.2;font-size:clamp(1.6rem,4vw,2.1rem)}h2{font-size:1.2rem}a{colo
 <h2>CORS-ongelman välttäminen</h2>
 <p>CORS on selaimen turvallisuusmekanismi, joka rajoittaa eri alkuperien välisiä verkkopyyntöjä. Ongelmia voidaan välttää käyttämällä Cloudflaren virallista JavaScript-beaconia sen sijaan, että analytiikan rajapintaan lähetettäisiin omia pyyntöjä. Jos sovellus käyttää omaa rajapintaa toisesta alkuperästä, palvelimen tulee sallia tarvittava alkuperä Access-Control-Allow-Origin-otsakkeella sekä tarvittaessa vastata OPTIONS-esipyyntöihin. Vaihtoehtoisesti oma palvelin voi välittää pyynnöt samasta alkuperästä. Vite-kehityspalvelimen proxy auttaa paikallisessa kehityksessä, mutta tuotantoympäristössä tarvitaan erillinen palvelinratkaisu. GitHub Pages tarjoaa staattisen sivuston eikä itsessään toimi välityspalvelimena. CORS-suojauksia ei tule poistaa selaimesta ongelman ratkaisemiseksi.</p>
 <small>Lähde: <a href="https://developers.cloudflare.com/web-analytics/faq/">Cloudflare Web Analytics – FAQ</a></small>
-</article></main></body></html>
+</article></main><script>
+      // Cloudflare Web Analytics: load only after explicit consent.
+      if (localStorage.getItem('consent') === 'true') {
+        const beacon = document.createElement('script');
+        beacon.type = 'module';
+        beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        beacon.setAttribute('data-cf-beacon', '{"token":"ea0cbbd2415c466586b32037a7b6356d"}');
+        document.body.appendChild(beacon);
+      }
+    </script></body></html>
